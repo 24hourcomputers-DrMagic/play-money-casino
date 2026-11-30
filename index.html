@@ -488,7 +488,7 @@ GAME.reg({id:'slots',name:'Lucky Slots',icon:'🎰',cat:'casino',styles:['Progre
       else{const ch=isP?(s[0]===1-1&&s[1]===0?2:s[0]===0?1:0):s.filter(x=>m.sym[x]==='🍒').length;if(ch>=2){ret=bet*m.pair;row='cc'}else if(ch===1){ret=bet*m.single;row='c'}}
       if(row!=null){const tr=$(`tr[data-i="${row}"]`,pt);tr&&tr.classList.add('hit')}
       if(ret>0){winLine=2;P.emit(165,135,ret>=bet*30?140:40,{color:['#f5c542','#fff','#19d3c5'],smax:350,g:200});if(ret>=bet*30)sk.add(9,.6);}
-      settle(bet,ret,msg,cw,ret>=bet*30?'BIG WIN':ret>0&&ret<bet?'🍒 Partial return':txt);busy=false;spinB.disabled=false;bs.lock(false);lever.unlock();}
+      settle(bet,ret,msg,cw,ret>=bet*30?'BIG WIN':ret>0&&ret<bet?'🍒 Partial return':ret>0?txt:'No win');busy=false;spinB.disabled=false;bs.lock(false);lever.unlock();}
     msg.set(isP?'Pull the lever or press SPIN · play credits only':'Drag the lever down and let go · play credits only');}
   build();
   return()=>{clearInterval(jpTimer)};
